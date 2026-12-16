@@ -1867,7 +1867,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-16T15:32:37.625Z",
+  "updatedAt": "2026-12-16T15:58:00.988Z",
   "packages": [
     {
       "id": "pkg-checkup",
@@ -1890,7 +1890,8 @@
       ],
       "fastingAr": "لا يشترط الصيام",
       "fastingEn": "No fasting required",
-      "price": "590"
+      "price": "-",
+      "hidden": false
     },
     {
       "id": "pkg-vitamins",
@@ -1910,7 +1911,8 @@
       ],
       "fastingAr": "لا يشترط الصيام",
       "fastingEn": "No fasting required",
-      "price": "1420"
+      "price": "-",
+      "hidden": false
     },
     {
       "id": "pkg-chronic",
@@ -1932,7 +1934,8 @@
       ],
       "fastingAr": "صيام 10 ساعات",
       "fastingEn": "10-hour fasting",
-      "price": "540"
+      "price": "-",
+      "hidden": false
     },
     {
       "id": "pkg-family",
@@ -1946,7 +1949,8 @@
       "tests": [],
       "fastingAr": "صيام 8 ساعات",
       "fastingEn": "8-hour fasting",
-      "price": "420"
+      "price": "-",
+      "hidden": false
     },
     {
       "id": "pkg-child",
@@ -1960,7 +1964,8 @@
       "tests": [],
       "fastingAr": "",
       "fastingEn": "",
-      "price": ""
+      "price": "-",
+      "hidden": false
     }
   ]
 }
