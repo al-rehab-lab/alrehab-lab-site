@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-
 Sitemap: https://al-rehab-lab.github.io/alrehab-lab-site/sitemap.xml
