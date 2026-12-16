@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>دخول المرضى — معامل الرحاب للتحاليل الطبية</title>
+<link rel="icon" href="assets/favicon-96.png">
+<style>
+  /* تصميم بسيط بنفس روح Tailwind — مفيش أي CDN عشان يشتغل من غير إنترنت */
+  :root{
+    --brand:#0f6ba8; --brand-600:#0b5a8f; --brand-50:#eaf3f9; --accent:#bf2025;
+    --ink:#14202b; --muted:#5b6b76; --line:#d7e0e6; --bg:#f2f7fa; --surface:#fff;
+    --ok:#0f7b3f; --bad:#b4231f; --warn-bg:#fff6e5; --warn-br:#f0c36d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--ink);
+       background:radial-gradient(1200px 600px at 80% -10%,#dceaf5 0%,var(--bg) 55%);display:grid;place-items:center;padding:24px}
+  .card{width:100%;max-width:960px;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        box-shadow:0 1px 2px rgba(16,34,48,.05),0 18px 50px rgba(16,34,48,.10);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
+  @media (max-width:820px){.card{grid-template-columns:1fr}.aside{order:-1}}
+  .aside{background:linear-gradient(160deg,#0f6ba8,#0b3f66);color:#fff;padding:36px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .aside h2{margin:0;font-size:24px;line-height:1.35}
+  .aside p{margin:0;color:#cfe4f3;font-size:14.5px;line-height:1.9}
+  .aside ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px}
+  .aside li{display:flex;gap:8px;align-items:flex-start;color:#e6f2fa}
+  .tick{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
+  form{padding:34px 30px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .brand img{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+  .brand b{display:block;font-size:16px}
+  .brand small{color:var(--muted);font-size:12px}
+  h1{margin:0 0 6px;font-size:22px}
+  .sub{margin:0 0 22px;color:var(--muted);font-size:13.5px;line-height:1.8}
+  label{display:block;font-size:13px;font-weight:700;margin:0 0 6px;color:#3c4b56}
+  input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;
+        background:#fbfdfe;transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(15,107,168,.14)}
+  .field{margin-bottom:16px}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .btn{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:800;
+       font-size:15px;cursor:pointer;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--brand-600)}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.65;cursor:progress}
+  .msg{margin:0 0 16px;padding:11px 13px;border-radius:12px;font-size:13.5px;display:none;line-height:1.7}
+  .msg.show{display:block}
+  .msg.err{background:#fdecea;color:#8a1c13;border:1px solid #f3c3bd}
+  .msg.ok{background:#e8f6ed;color:#125c34;border:1px solid #b9e2c9}
+  .msg.warn{background:var(--warn-bg);color:#7a4300;border:1px solid var(--warn-br)}
+  .foot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.9;text-align:center}
+  .foot a{color:var(--brand);text-decoration:none;font-weight:700}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+           animation:spin .7s linear infinite;vertical-align:-2px;margin-inline-end:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  code{background:var(--brand-50);padding:1px 6px;border-radius:6px;font-size:12.5px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<div class="card">
+  <aside class="aside">
+    <h2>نتايج تحاليلك<br>وصلت على الموقع</h2>
+    <p>ادخل باليوزر اللي مكتوب على فاتورتك، وشوف نتايجك المعتمدة في أي وقت من موبايلك.</p>
+    <ul>
+      <li><span class="tick">✓</span> بتظهر النتائج <b>المعتمدة</b> بس — اللي لسه على الجهاز مش بتظهر.</li>
+      <li><span class="tick">✓</span> بياناتك خاصة بيك، وكل دخول بيتسجل.</li>
+      <li><span class="tick">✓</span> تقدر تطبع النتيجة أو تحتفظ بيها PDF.</li>
+    </ul>
+  </aside>
+
+  <form id="login-form" novalidate>
+    <div class="brand">
+      <img src="assets/logo-192.png" alt="معامل الرحاب">
+      <div><b>معامل الرحاب</b><small>AL REHAB Medical Lab</small></div>
+    </div>
+
+    <h1>دخول المرضى</h1>
+    <p class="sub">اكتب اليوزر اللي على الفاتورة (زي <code>REHAB-7K2M4Q</code>) والباسورد (رقم موبايلك المسجل عندنا).</p>
+
+    <div class="msg" id="msg" role="alert"></div>
+
+    <div class="field">
+      <label for="username">اليوزر نيم</label>
+      <input id="username" name="username" type="text" autocomplete="username" placeholder="REHAB-7K2M4Q"
+             style="direction:ltr;text-align:right;letter-spacing:.06em;font-weight:800" required>
+    </div>
+
+    <div class="field">
+      <label for="password">الباسورد (رقم الموبايل)</label>
+      <input id="password" name="password" type="password" inputmode="numeric" autocomplete="current-password"
+             placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right" required>
+      <div class="hint">لو غيّرت الباسورد قبل كده، اكتب الباسورد الجديد.</div>
+    </div>
+
+    <button class="btn" id="submit" type="submit">دخول</button>
+
+    <div class="foot">
+      مش لاقي اليوزر؟ بص على فاتورة المعمل أو <a href="contact.html">اتصل بينا</a>.<br>
+      أول دخول؟ الموقع هيطلب منك تغيّر الباسورد لحماية نتايجك.
+    </div>
+  </form>
+</div>
+
+<script>
+/* ====== إعدادات الاتصال بالسيستم ======
+   نفس الصفحة بتشتغل في الحالتين:
+   - من داخل السيستم (Django) → نفس الأصل، مفيش CORS ولا بورت.
+   - من Live Server / GitHub Pages → بتكلم السيستم على localhost:8000. */
+const API_HOSTS = ["localhost", "127.0.0.1", "alrehablab.com", "www.alrehablab.com",];
+const LOCAL_API = "http://localhost:8000";
+const SAME_ORIGIN = API_HOSTS.includes(location.hostname) && (location.port === "8000" || location.protocol === "https:" || location.port === "80");
+const API_BASE = SAME_ORIGIN ? "" : LOCAL_API;
+const DASHBOARD = "patient-dashboard.html";
+
+const $ = (id) => document.getElementById(id);
+const msgBox = $("msg");
+
+function showMsg(text, kind) {
+  msgBox.className = "msg show " + (kind || "err");
+  msgBox.textContent = text;
+}
+function hideMsg() { msgBox.className = "msg"; }
+
+/* لو المريض داخل قبل كده، نوديه على طول للنتايج */
+(function alreadyLoggedIn() {
+  const token = localStorage.getItem("rehab_token");
+  if (token) {
+    fetch(API_BASE + "/api/patient/results/", { headers: { Authorization: "Bearer " + token } })
+      .then((r) => { if (r.ok) location.replace(DASHBOARD); })
+      .catch(() => {});
+  }
+})();
+
+$("login-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  hideMsg();
+
+  const username = $("username").value.trim();
+  const password = $("password").value.trim();
+
+  if (!username || !password) {
+    showMsg("اكتب اليوزر والباسورد الأول.", "err");
+    return;
+  }
+
+  const btn = $("submit");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> جاري الدخول...';
+
+  try {
+    const res = await fetch(API_BASE + "/api/patient/login/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: username, password: password }),
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.ok) {
+      showMsg(data.error || "مش قادر أدخل — راجع بياناتك.", res.status === 429 ? "warn" : "err");
+      return;
+    }
+
+    localStorage.setItem("rehab_token", data.token);
+    localStorage.setItem("rehab_patient", JSON.stringify(data.patient || {}));
+    localStorage.setItem("rehab_must_change", data.must_change_password ? "1" : "0");
+
+    showMsg("تم الدخول — بنجهّز نتايجك...", "ok");
+    location.href = DASHBOARD;
+  } catch (err) {
+    showMsg("مش قادر أوصل للسيستم. اتأكد إن السيرفر شغّال على " + API_BASE, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "دخول";
+  }
+});
+</script>
+</body>
+</html>
