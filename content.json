@@ -1867,5 +1867,100 @@
       }
     }
   ],
-  "updatedAt": "2026-11-04 19:17"
+  "updatedAt": "2026-11-04 19:17",
+  "packages": [
+    {
+      "id": "pkg-checkup",
+      "kind": "checkup",
+      "nameAr": "باقة الاطمئنان الشامل",
+      "nameEn": "Comprehensive Wellness Package",
+      "badgeAr": "باقة",
+      "badgeEn": "Package",
+      "descriptionAr": "",
+      "descriptionEn": "",
+      "tests": [
+        "lipid profile",
+        "تحليل بول كامل",
+        "ALT (SGPT)",
+        "CBC",
+        "AST (SGOT)",
+        "Blood Urea",
+        "Fasting Blood Glucose",
+        "HBA1C"
+      ],
+      "fastingAr": "لا يشترط الصيام",
+      "fastingEn": "No fasting required",
+      "price": "590"
+    },
+    {
+      "id": "pkg-vitamins",
+      "kind": "vitamins",
+      "nameAr": "باقة الفيتامينات والنشاط",
+      "nameEn": "Vitamins and Energy Package",
+      "badgeAr": "موصى بها طبيًا",
+      "badgeEn": "Medically recommended",
+      "descriptionAr": "تشخيص سبب الإرهاق المستمر والخمول وتساقط الشعر.",
+      "descriptionEn": "",
+      "tests": [
+        "Vitamin D3",
+        "Ferritin",
+        "Vitamin B12",
+        "TSH",
+        "CBC"
+      ],
+      "fastingAr": "لا يشترط الصيام",
+      "fastingEn": "No fasting required",
+      "price": "1420"
+    },
+    {
+      "id": "pkg-chronic",
+      "kind": "chronic",
+      "nameAr": "باقة متابعة السكري والقلب",
+      "nameEn": "Diabetes and Heart Follow-up",
+      "badgeAr": "رعاية مزمنة",
+      "badgeEn": "Chronic care",
+      "descriptionAr": "متابعة دقيقة لمرضى السكري والضغط والوقاية من المضاعفات.",
+      "descriptionEn": "",
+      "tests": [
+        "HBA1C",
+        "Fasting Blood Glucose",
+        "Cholesterol",
+        "Triglycerides",
+        "HDL - Cholesterol",
+        "LDL - Cholesterol",
+        "Microalbumin in Urine (Random)"
+      ],
+      "fastingAr": "صيام 10 ساعات",
+      "fastingEn": "10-hour fasting",
+      "price": "540"
+    },
+    {
+      "id": "pkg-family",
+      "kind": "family",
+      "nameAr": "باقة العيلة المتكاملة",
+      "nameEn": "Family Package",
+      "badgeAr": "باقة الأسرة",
+      "badgeEn": "Family package",
+      "descriptionAr": "فحص شامل لكل فرد من أفراد الأسرة بسعر واحد.",
+      "descriptionEn": "",
+      "tests": [],
+      "fastingAr": "صيام 8 ساعات",
+      "fastingEn": "8-hour fasting",
+      "price": "420"
+    },
+    {
+      "id": "pkg-child",
+      "kind": "child",
+      "nameAr": "باقة صحة الطفل",
+      "nameEn": "Child Health Package",
+      "badgeAr": "صحة الطفل",
+      "badgeEn": "Child health",
+      "descriptionAr": "",
+      "descriptionEn": "",
+      "tests": [],
+      "fastingAr": "",
+      "fastingEn": "",
+      "price": ""
+    }
+  ]
 }
