@@ -103,8 +103,8 @@
    * روابط واتساب / الهاتف
    * ------------------------------------------------------------------ */
   function waUrl(message) {
-    const base = 'https://wa.me/' + String(CFG.phone).replace(/\D/g, '');
-    return message ? base + '?text=' + encodeURIComponent(message) : base;
+    const base = 'https://api.whatsapp.com/send?phone=' + String(CFG.phone).replace(/\D/g, '');
+    return message ? base + '&text=' + encodeURIComponent(message) : base;
   }
   function telUrl() { return 'tel:+' + String(CFG.phone).replace(/\D/g, ''); }
 
@@ -134,7 +134,7 @@
     $$('[data-wa-sandanhour]').forEach(el => {
       const num = String(CFG.sandanhourPhone || CFG.phone || '').replace(/\D/g, '');
       const msg = t('sandanhour.waMsg', '');
-      el.href = 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
+      el.href = 'https://api.whatsapp.com/send?phone=' + num + (msg ? '&text=' + encodeURIComponent(msg) : '');
       el.target = '_blank';
       el.rel = 'noopener';
     });
@@ -706,6 +706,36 @@
     initReveal();
   }
 
+  function renderPackages() {
+    if (!Array.isArray(LAB.packages)) return;
+    const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+    const items = LAB.packages.filter(p => !p.hidden);
+    const card = p => {
+      const name = lang === 'ar' ? (p.nameAr || '') : (p.nameEn || p.nameAr || '');
+      const badge = lang === 'ar' ? (p.badgeAr || 'باقة') : (p.badgeEn || p.badgeAr || 'Package');
+      const desc = lang === 'ar' ? (p.descriptionAr || '') : (p.descriptionEn || p.descriptionAr || '');
+      const fasting = lang === 'ar' ? (p.fastingAr || '') : (p.fastingEn || p.fastingAr || '');
+      const tests = Array.isArray(p.tests) ? p.tests : (typeof p.testsText === 'string' ? p.testsText.split('\n') : []);
+      const waMsg = encodeURIComponent((lang === 'ar' ? 'السلام عليكم، أود الاستفسار عن ' : 'Hello, I would like to ask about ') + name);
+      return `<article class="pkg-card" data-kind="${escHtml(p.kind || 'other')}"><div class="pkg-card__badge">${escHtml(badge)}</div><div class="pkg-card__in"><h3>${escHtml(name)}</h3>${desc ? `<p class="pkg-card__tag">${escHtml(desc)}</p>` : ''}<div class="pkg-meta"><span class="pkg-tag">${tests.length} ${lang === 'ar' ? 'تحليل' : 'tests'}</span>${fasting ? `<span class="pkg-tag ok">${escHtml(fasting)}</span>` : ''}</div><ul class="pkg-list">${tests.map(t => `<li>${escHtml(t)}</li>`).join('')}</ul><div class="pkg-price"><div><b>${escHtml(p.price || '—')} <span style="font-size:.6em">${lang === 'ar' ? 'ج.م' : 'EGP'}</span></b><small>${lang === 'ar' ? 'السعر شامل كل تحاليل الباقة' : 'Price includes all package tests'}</small></div></div><div class="pkg-actions"><a class="btn btn--wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=${encodeURIComponent(CFG.phone)}&text=${waMsg}">${lang === 'ar' ? 'استفسر واتساب' : 'Ask on WhatsApp'}</a><a class="btn btn--primary" href="home-visits.html?package=${encodeURIComponent(name)}">${lang === 'ar' ? 'احجز الباقة' : 'Book package'}</a></div></div></article>`;
+    };
+    const grid = $('#pkgGrid');
+    if (grid) {
+      grid.innerHTML = items.map(card).join('');
+      $$('.pkg-chip').forEach(chip => chip.addEventListener('click', () => {
+        $$('.pkg-chip').forEach(x => x.classList.toggle('on', x === chip));
+        $$('.pkg-card', grid).forEach(c => c.style.display = chip.dataset.kind === 'all' || c.dataset.kind === chip.dataset.kind ? '' : 'none');
+      }));
+    }
+    const preview = $('.about-pkgs');
+    if (preview) preview.innerHTML = items.slice(0,4).map(p => {
+      const name = lang === 'ar' ? p.nameAr : (p.nameEn || p.nameAr);
+      const badge = lang === 'ar' ? (p.badgeAr || 'باقة') : (p.badgeEn || 'Package');
+      const tests = Array.isArray(p.tests) ? p.tests.length : 0;
+      return `<a class="about-pkg" href="packages.html" data-reveal><span class="about-pkg__badge">${escHtml(badge)}</span><b>${escHtml(name)}</b><small>${tests} ${lang === 'ar' ? 'تحليل' : 'tests'} · ${escHtml(lang === 'ar' ? (p.fastingAr || '') : (p.fastingEn || p.fastingAr || ''))}</small><span class="about-pkg__price">${escHtml(p.price || '—')} ${lang === 'ar' ? 'ج.م' : 'EGP'}</span></a>`;
+    }).join('');
+  }
+
   function initTips() {
     if (!$('[data-tips-grid]')) return;
     const wrap = $('[data-tips-cats]');
@@ -814,8 +844,15 @@
    * الفروع
    * ------------------------------------------------------------------ */
   function renderBranches() {
+    const list = Array.isArray(CFG.branches) ? CFG.branches : [];
     $$('[data-branches]').forEach(grid => {
-      grid.innerHTML = CFG.branches.map(b => `
+      if (!list.length) {
+        grid.innerHTML = `<p class="muted" style="grid-column:1/-1">` +
+          (pick({ ar: 'الفروع هتظهر هنا أول ما تتضاف من إعدادات النظام.',
+                  en: 'Branches will appear here once added in the system settings.' })) + `</p>`;
+        return;
+      }
+      grid.innerHTML = list.map(b => `
         <article class="card branch" data-reveal>
           <div class="branch__map">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -878,26 +915,32 @@
     if (!form) return;
 
     // channel availability — يظهر «الإرسال المباشر» فقط لو فيه Formspree ID
+    // الإرسال المباشر بقى على سيرفر السيستم نفسه (مفيش Formspree خالص)
     const directOpt = form.querySelector('[data-channel-opt="direct"]');
-    if (directOpt && !CFG.formspreeId) {
-      directOpt.remove();
-      const first = form.querySelector('input[name="channel"]');
-      if (first) first.checked = true;
-    } else if (directOpt && CFG.formspreeId) {
-      const directInput = directOpt.querySelector('input[name="channel"]');
-      if (directInput) directInput.checked = true;
-    }
+    const directInput = directOpt ? directOpt.querySelector('input[name="channel"]') : null;
+    if (directInput) directInput.checked = true;
 
+    // «مجهول» = من غير اسم بس. الرقم بيفضل لو كتبه، والرد عليه على واتساب فقط
+    // (مفيش ملف مريض ولا زيارة منزلية بتتعمل من رسالة مجهولة).
     const anon = form.querySelector('[data-anon]');
-    const nameWrap = form.querySelector('[data-contact-fields]');
-    if (anon && nameWrap) {
+    const nameWrap = form.querySelector('[data-name-field]');
+    const phoneWrap = form.querySelector('[data-phone-field]');
+    const anonNote = form.querySelector('[data-anon-note]');
+    const phoneInput = form.querySelector('[name="phone"]');
+    if (anon) {
       anon.addEventListener('change', () => {
-        nameWrap.style.display = anon.checked ? 'none' : '';
-        if (anon.checked) {
+        const on = anon.checked;
+        if (nameWrap) nameWrap.style.display = on ? 'none' : '';
+        if (anonNote) anonNote.style.display = on ? '' : 'none';
+        if (phoneWrap) phoneWrap.classList.toggle('is-wa-only', on);
+        if (phoneInput) {
+          phoneInput.placeholder = on
+            ? pick({ ar: 'رقم واتساب للرد (اختياري)', en: 'WhatsApp number to reply (optional)' })
+            : t('fb.phonePlaceholder');
+        }
+        if (on) {
           const n = form.querySelector('[name="name"]');
-          const p = form.querySelector('[name="phone"]');
           if (n) n.value = '';
-          if (p) p.value = '';
         }
       });
     }
@@ -928,7 +971,8 @@
       const branch = branchSel ? branchSel.options[branchSel.selectedIndex].textContent : '';
       const isAnon = anon ? anon.checked : false;
       const name = isAnon ? '' : ((form.querySelector('[name="name"]') || {}).value || '').trim();
-      const phone = isAnon ? '' : ((form.querySelector('[name="phone"]') || {}).value || '').trim();
+      // الرقم بيتحفظ حتى لو مجهول — للرد على واتساب بس
+      const phone = ((form.querySelector('[name="phone"]') || {}).value || '').trim();
       const channel = (form.querySelector('input[name="channel"]:checked') || {}).value || CFG.feedbackPrefChannel;
 
       const entry = {
@@ -952,21 +996,29 @@
           const body = encodeURIComponent(buildFeedbackMessage(entry));
           window.location.href = `mailto:${CFG.feedbackEmail}?subject=${subject}&body=${body}`;
           setStatus('✅ ' + t('fb.okMail'), 'ok');
-        } else if (channel === 'direct' && CFG.formspreeId) {
+        } else if (channel === 'direct') {
           setStatus(t('fb.sending'), 'info');
-          const res = await fetch('https://formspree.io/f/' + CFG.formspreeId, {
+          // الرسالة بتتسجل جوه السيستم وتظهر في «طلبات ورسائل الموقع»
+          const res = await fetch('https://alrehablab.com/api/site/message/', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              _subject: 'رسالة جديدة من موقع المعمل',
-              ...entry,
-              message: entry.text
+              kind: 'feedback',
+              type,
+              name: isAnon ? '' : name,
+              phone: phone,
+              anonymous: isAnon,
+              message: text.trim(),
+              rating,
+              branch
             })
           });
-          if (!res.ok) throw new Error('formspree');
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || 'send');
           saveFeedback(entry);
-          setStatus('✅ ' + t('fb.okFormspree'), 'ok');
+          setStatus('✅ ' + (t('fb.okFormspree') || 'وصلتنا رسالتك، شكرًا ليك.'), 'ok');
           form.reset();
+          if (anon) anon.dispatchEvent(new Event('change'));
         } else {
           setStatus(t('fb.mustChoose'), 'warn');
         }
@@ -1030,10 +1082,14 @@
         return;
       }
 
+      const branchSel = form.querySelector('[name="vbranch"]');
+      const branchId = branchSel ? branchSel.value : '';
+
       const msg = [
         '🏠 طلب زيارة منزلية — معامل الرحاب',
         'الاسم: ' + name,
         'الهاتف: ' + phone,
+        (branchSel && branchSel.selectedIndex >= 0) ? 'الفرع: ' + branchSel.options[branchSel.selectedIndex].textContent.trim() : '',
         'المنطقة/العنوان: ' + area,
         date ? 'التاريخ المطلوب: ' + date : '',
         slot ? 'الوقت المفضل: ' + slot : '',
@@ -1041,12 +1097,45 @@
         notes ? 'ملاحظات: ' + notes : ''
       ].filter(Boolean).join('\n');
 
-      window.open(waUrl(msg), '_blank', 'noopener');
       const status = form.querySelector('[data-status]');
-      if (status) {
-        status.className = 'form-status is-visible notice notice--ok';
-        status.textContent = '✅ ' + t('visit.ok');
-      }
+      const setStatus = (html, kind) => {
+        if (!status) return;
+        status.className = 'form-status is-visible notice notice--' + (kind || 'ok');
+        status.innerHTML = html;
+      };
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus(t('fb.sending') || 'بنبعت الطلب…', 'info');
+
+      // الطلب بيتسجل جوه السيستم الأول (بتوصل للموظف المسؤول) — والواتساب اختياري بعدها
+      fetch('https://alrehablab.com/api/site/message/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'visit', name, phone, area, date, slot, tests, message: notes,
+          branch: branchId
+        })
+      })
+        .then(r => r.json())
+        .then(res => {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'send');
+          let html = '✅ ' + (t('visit.ok') || 'وصلنا طلبك، وهنكلمك للتأكيد.');
+          if (res.patient && res.patient.exists) {
+            html = '✅ وصلنا طلبك — ولقينا ملفك عندنا (رقم ' + res.patient.file_no + ')، الموظف هيتواصل معاك.';
+          }
+          html += ' <a href="' + waUrl(msg) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:900">'
+            + (t('visit.waNow') || 'ابعت كمان على واتساب') + '</a>';
+          setStatus(html, 'ok');
+          form.reset();
+        })
+        .catch(() => {
+          // لو النت قطع: زرار واتساب بديل مباشر
+          setStatus('⚠️ مش قادرين نسجل الطلب دلوقتي — <a href="' + waUrl(msg)
+            + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:900">ابعت الطلب على واتساب</a>',
+            'warn');
+        })
+        .finally(() => { if (submitBtn) submitBtn.disabled = false; });
     });
   }
 
@@ -1107,6 +1196,7 @@
     initTests();
     initGallery();
     initTips();
+    renderPackages();
     initContracts();
     initFaq();
     renderBranches();
@@ -1137,6 +1227,7 @@
     document.addEventListener('lang:changed', () => {
       hydrateLinks();
       renderBranches();
+      renderPackages();
       renderHeroStats();
       renderRecentFeedback();
     });

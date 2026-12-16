@@ -26,6 +26,7 @@ LAB.i18n = {
   'common.backHome': { ar: 'العودة للرئيسية', en: 'Back to home' },
   'common.home': { ar: 'الرئيسية', en: 'Home' },
   'common.results': { ar: 'نتيجة', en: 'results' },
+  'common.resultsBtn': { ar: 'نتائج التحاليل', en: 'Test results' },
   'common.search': { ar: 'بحث', en: 'Search' },
   'common.top': { ar: 'أعلى الصفحة', en: 'Back to top' },
   'common.lang': { ar: 'English', en: 'العربية' },
@@ -39,6 +40,7 @@ LAB.i18n = {
 
   /* ---------- الهيدر / الفوتر ---------- */
   'nav.home': { ar: 'الرئيسية', en: 'Home' },
+  'nav.about': { ar: 'من نحن', en: 'About us' },
   'nav.tests': { ar: 'دليل التحاليل', en: 'Test guide' },
   'nav.visits': { ar: 'السحب المنزلي', en: 'Home visits' },
   'nav.gallery': { ar: 'تصاميم التوعية', en: 'Awareness' },
@@ -305,7 +307,8 @@ LAB.i18n = {
   'fb.phoneLabel': { ar: 'رقم التواصل', en: 'Contact number' },
   'fb.phonePlaceholder': { ar: 'رقم الهاتف (اختياري)', en: 'Phone (optional)' },
   'fb.anon': { ar: 'تفضّل الإرسال كمجهول', en: 'Prefer to stay anonymous' },
-  'fb.anonHint': { ar: 'أخفِ الاسم والهاتف تماماً', en: 'Hide name and phone entirely' },
+  'fb.anonHint': { ar: 'من غير اسم ومفيش ملف مريض', en: 'No name, no patient file' },
+  'fb.anonNote': { ar: 'إنت مجهول: مش بنسجّل اسم ولا بنعمل لك ملف مريض — ولو سيبت رقم، هنرد عليك على واتساب بس.', en: 'You are anonymous: we keep no name and create no patient file. If you leave a number, we reply on WhatsApp only.' },
   'fb.channelLabel': { ar: 'طريقة الإرسال', en: 'Send via' },
   'fb.channelWa': { ar: 'واتساب', en: 'WhatsApp' },
   'fb.channelMail': { ar: 'إيميل', en: 'Email' },
