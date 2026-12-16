@@ -8,7 +8,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  const ARRAY_KEYS = ['tests', 'testCategories', 'tips', 'tipCategories', 'designs', 'contracts', 'contractGroups', 'faq'];
+  const ARRAY_KEYS = ['tests', 'testCategories', 'tips', 'tipCategories', 'designs', 'contracts', 'contractGroups', 'faq', 'packages'];
   const CONTENT_FILE = 'content.json';
   const SESSION_KEY = 'rehab_admin_session';
 
@@ -153,6 +153,7 @@
     { id: 'general', title: 'بيانات المعمل', sub: 'الاسم، الهاتف، الإيميل، المواعيد، الفروع', icon: 'settings' },
     { id: 'texts', title: 'نصوص الموقع', sub: 'تعديل أي عنوان أو جملة في كل الصفحات', icon: 'type' },
     { id: 'stats', title: 'أرقام وإحصائيات', sub: 'الأرقام الظاهرة في البانر', icon: 'bar' },
+    { id: 'packages', title: 'الباقات', sub: 'إضافة وتعديل الباقات والأسعار ومكوناتها', icon: 'flask' },
     { id: 'tests', title: 'دليل التحاليل', sub: 'إضافة/تعديل التحاليل والأسعار وشروط الصيام', icon: 'flask' },
     { id: 'tips', title: 'النصائح الطبية', sub: 'المقالات التوعوية', icon: 'bulb' },
     { id: 'designs', title: 'معرض التوعية', sub: 'بوسترات وصور التوعية', icon: 'image' },
@@ -233,9 +234,8 @@
       ['nameAr', 'اسم المعمل (عربي)'], ['nameEn', 'اسم المعمل (إنجليزي)'],
       ['fullAr', 'الاسم الكامل (عربي)'], ['fullEn', 'الاسم الكامل (إنجليزي)'],
       ['phone', 'رقم واتساب/الهاتف (صيغة دولية بدون +)'], ['phoneDisplay', 'شكل الرقم الظاهر'],
-      ['sandanhourPhone', 'رقم واتساب فرع سندنهور (زر «تواصل مع فرع سندنهور»)'], ['landline', 'رقم الأرضي (اختياري)'],
-      ['email', 'البريد الإلكتروني'], ['replyTime', 'وقت الرد على الرسائل'],
-      ['hours', 'مواعيد العمل']
+      ['landline', 'رقم الأرضي (اختياري)'], ['email', 'البريد الإلكتروني'],
+      ['replyTime', 'وقت الرد على الرسائل'], ['hours', 'مواعيد العمل']
     ];
     const socials = cfg.socials || {};
     $('#generalForm').innerHTML = `
@@ -259,8 +259,6 @@
           <textarea class="ta" data-i18n-key="fb.waMsg" style="min-height:70px">${esc((content.i18n['fb.waMsg'] || {}).ar || '')}</textarea></label>
         <label class="f"><span class="lbl">رسالة طلب زيارة منزلية</span>
           <textarea class="ta" data-i18n-key="visit.waMsg" style="min-height:70px">${esc((content.i18n['visit.waMsg'] || {}).ar || '')}</textarea></label>
-        <label class="f"><span class="lbl">رسالة فرع سندنهور</span>
-          <textarea class="ta" data-i18n-key="sandanhour.waMsg" style="min-height:70px">${esc((content.i18n['sandanhour.waMsg'] || {}).ar || '')}</textarea></label>
       </div>
 
       <h4 style="margin:18px 0 10px;font-size:13px">الفروع</h4>
@@ -334,14 +332,13 @@
     const groups = {
       'الهيدر والفوتر': keys.filter(k => /^(nav|top|brand|footer)\./.test(k)),
       'الرئيسية': keys.filter(k => /^home\.|^trust\.|^cta\./.test(k)),
-      'قسم أهل سندنهور (الرئيسية)': keys.filter(k => /^sandanhour\./.test(k)),
       'دليل التحاليل': keys.filter(k => /^tests\./.test(k)),
       'السحب المنزلي': keys.filter(k => /^visit\./.test(k)),
       'التوعية': keys.filter(k => /^gallery\./.test(k)),
       'النصائح': keys.filter(k => /^tips\./.test(k)),
       'التعاقدات': keys.filter(k => /^contracts\./.test(k)),
       'التواصل': keys.filter(k => /^(contact|fb)\./.test(k)),
-      'أخرى': keys.filter(k => !/^(nav|top|brand|footer|home|sandanhour|trust|cta|tests|visit|gallery|tips|contracts|contact|fb)\./.test(k))
+      'أخرى': keys.filter(k => !/^(nav|top|brand|footer|home|trust|cta|tests|visit|gallery|tips|contracts|contact|fb)\./.test(k))
     };
     const q = textFilter.trim().toLowerCase();
     const render = (list) => list.filter(k => {
@@ -503,6 +500,24 @@
         { k: 'mark', label: 'أيقونة/إيموجي بديل', type: 'text' }
       ]
     },
+    packages: {
+      mount: 'packagesBody', label: 'باقة',
+      title: p => p.nameAr, sub: p => `${p.price || 0} ج.م · ${p.kind || ''}`, thumbText: '🧪',
+      fields: [
+        { k: 'nameAr', label: 'اسم الباقة (عربي)', type: 'text' },
+        { k: 'nameEn', label: 'Package name (English)', type: 'text' },
+        { k: 'badgeAr', label: 'الشارة (عربي)', type: 'text' },
+        { k: 'badgeEn', label: 'Badge (English)', type: 'text' },
+        { k: 'descriptionAr', label: 'الوصف (عربي)', type: 'textarea' },
+        { k: 'descriptionEn', label: 'Description (English)', type: 'textarea' },
+        { k: 'tests', label: 'التحاليل داخل الباقة (كل تحليل في سطر)', type: 'textarea' },
+        { k: 'fastingAr', label: 'الصيام/التحضير (عربي)', type: 'text' },
+        { k: 'fastingEn', label: 'Preparation (English)', type: 'text' },
+        { k: 'price', label: 'السعر بالجنيه', type: 'text' },
+        { k: 'kind', label: 'التصنيف / مفتاح التصفية', type: 'text' },
+        { k: 'hidden', label: 'إخفاء (اكتب نعم أو اتركه فارغًا)', type: 'text' }
+      ]
+    },
     faq: {
       mount: 'faqBody', label: 'سؤال',
       title: f => (f.ar || {}).q, sub: f => '', thumbText: '❓',
@@ -536,7 +551,7 @@
       const val = getPath(item, f.k);
       if (f.type === 'textarea') {
         return `<label class="f"><span class="lbl">${f.label}</span>
-          <textarea class="ta" data-f="${f.k}">${esc(val || '')}</textarea></label>`;
+          <textarea class="ta" data-f="${f.k}">${esc(Array.isArray(val) ? val.join('\n') : (val || ''))}</textarea></label>`;
       }
       if (f.type === 'select') {
         const opts = f.options().map(o => `<option value="${esc(o.v)}" ${o.v === val ? 'selected' : ''}>${esc(o.l)}</option>`).join('');
@@ -558,11 +573,12 @@
       const obj = index >= 0 ? item : item;
       conf.fields.forEach(f => {
         const input = $(`[data-f="${f.k}"]`);
-        if (input) setPath(obj, f.k, input.value);
+        if (input) setPath(obj, f.k, f.k === 'tests' ? input.value.split('\n').map(x => x.trim()).filter(Boolean) : (f.k === 'hidden' ? /^(نعم|yes|true|1)$/i.test(input.value.trim()) : input.value));
       });
       if (index < 0) {
         obj.id = Date.now();
         if (key === 'tests') obj.icon = obj.icon || '🧪';
+      if (key === 'packages') obj.id = obj.id || ('pkg-' + Date.now());
         content[key].push(obj);
       }
       refreshCollection(key);
@@ -583,6 +599,7 @@
     if (key === 'tips') return { ar: { title: '', text: '', note: '' }, en: { title: '', text: '', note: '' }, category: 'fasting', icon: '💡' };
     if (key === 'designs') return { ar: '', en: '', descAr: '', descEn: '', image: '', category: 'tips', catAr: '', catEn: '' };
     if (key === 'contracts') return { ar: '', en: '', detailAr: '', detailEn: '', discount: '', group: 'corporate', logo: '', mark: '🏢' };
+    if (key === 'packages') return { nameAr: '', nameEn: '', badgeAr: 'باقة', badgeEn: 'Package', descriptionAr: '', descriptionEn: '', tests: [], fastingAr: '', fastingEn: '', price: '', kind: 'checkup', hidden: '' };
     if (key === 'faq') return { ar: { q: '', a: '' }, en: { q: '', a: '' } };
     return {};
   }
