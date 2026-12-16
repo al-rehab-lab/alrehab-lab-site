@@ -1679,7 +1679,7 @@
       "catEn": "Awareness",
       "descAr": "بوستر يوضح علامات نقص فيتامين د والحديد وكيفية الوقاية والفحص المبكر.",
       "descEn": "Signs of vitamin D and iron deficiency and how to prevent them.",
-      "image": "static/site/assets/posters/vitamins.jpg"
+      "image": "assets/posters/vitamins.jpg"
     },
     {
       "id": 2,
@@ -1690,7 +1690,7 @@
       "catEn": "Lab guidance",
       "descAr": "ساعات الصيام المطلوبة لكل نوع تحليل، والمشروبات المسموحة أثناء الصيام.",
       "descEn": "The fasting window for each test type and which drinks are allowed.",
-      "image": "static/site/assets/posters/fasting.jpg"
+      "image": "assets/posters/fasting.jpg"
     },
     {
       "id": 3,
@@ -1701,7 +1701,7 @@
       "catEn": "Services",
       "descAr": "كيفية طلب زيارة تمريض على باب المنزل لكبار السن والحالات الخاصة.",
       "descEn": "How to request a home nursing visit for older adults and special cases.",
-      "image": "static/site/assets/posters/home-visit.jpg"
+      "image": "assets/posters/home-visit.jpg"
     },
     {
       "id": 4,
@@ -1712,7 +1712,7 @@
       "catEn": "Diabetes",
       "descAr": "بوستر يشرح ما هو الهيموجلوبين السكري وكيف يقرأه المريض مع طبيبه.",
       "descEn": "What HbA1c means and how to read it with your doctor.",
-      "image": "static/site/assets/posters/hba1c.jpg"
+      "image": "assets/posters/hba1c.jpg"
     },
     {
       "id": 5,
@@ -1723,7 +1723,7 @@
       "catEn": "Women",
       "descAr": "التحاليل الأساسية المطلوبة للتحقق من الحمل ومتابعته في الأشهر الأولى.",
       "descEn": "Essential tests for confirming and monitoring early pregnancy.",
-      "image": "static/site/assets/posters/pregnancy.jpg"
+      "image": "assets/posters/pregnancy.jpg"
     },
     {
       "id": 6,
@@ -1734,7 +1734,7 @@
       "catEn": "Lab guidance",
       "descAr": "خطوات التعقيم وسحب العينات بإبرة واحدة دون ألم أو تلوث.",
       "descEn": "Sterilisation steps and single-use needle technique for a safe draw.",
-      "image": "static/site/assets/posters/safety.jpg"
+      "image": "assets/posters/safety.jpg"
     }
   ],
   "contracts": [
@@ -1747,7 +1747,7 @@
       "detailEn": "Special discount for employees with an official authority ID.",
       "discount": "10%",
       "mark": "🏛️",
-      "logo": "static/site/assets/uploads/1793469926895-logo_01_alasher_men_ramadan.jpg"
+      "logo": "assets/uploads/1793469926895-logo_01_alasher_men_ramadan.jpg"
     },
     {
       "id": 2,
@@ -1768,7 +1768,7 @@
       "detailEn": "25% off for members plus athletic periodic panels.",
       "discount": "25%",
       "mark": "⚽",
-      "logo": "static/site/assets/uploads/image_ab720bc0.jpg"
+      "logo": "assets/uploads/image_ab720bc0.jpg"
     },
     {
       "id": 4,
@@ -1779,7 +1779,7 @@
       "detailEn": "Structured staff-screening agreements per authority requirements.",
       "discount": "25%",
       "mark": "🏢",
-      "logo": "static/site/assets/uploads/1793469929820-logo_03_almassriya.png"
+      "logo": "assets/uploads/1793469929820-logo_03_almassriya.png"
     },
     {
       "ar": "نقابة المهن التعليمية",
@@ -1788,7 +1788,7 @@
       "detailEn": "",
       "discount": "25%",
       "group": "government",
-      "logo": "static/site/assets/uploads/teachers-syndicate.png",
+      "logo": "assets/uploads/teachers-syndicate.png",
       "mark": "🏢",
       "id": 1793582357660
     }
