@@ -2,11 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://alrehablab.com/sitemap.xml
-
-# صفحات خاصة — ممنوع فهرستها
-Disallow: /doctors/portal/
-Disallow: /results/
-Disallow: /adminsite/
-Disallow: /billing/
-Disallow: /loyalty/
+Sitemap: https://al-rehab-lab.github.io/alrehab-lab-site/sitemap.xml

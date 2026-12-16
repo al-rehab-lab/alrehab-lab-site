@@ -265,24 +265,21 @@
   <div class="field">
     <label class="flex items-center gap-8" style="cursor:pointer">
       <input type="checkbox" data-anon style="width:17px;height:17px;accent-color:var(--blue)">
-      <span class="text-sm"><b data-i18n="fb.anon">تفضّل الإرسال كمجهول</b> <span class="text-muted text-xs" data-i18n="fb.anonHint">— من غير اسم ومفيش ملف مريض</span></span>
+      <span class="text-sm"><b data-i18n="fb.anon">تفضّل الإرسال كمجهول</b> <span class="text-muted text-xs" data-i18n="fb.anonHint">— أخفِ الاسم والهاتف تماماً</span></span>
     </label>
   </div>
 
   <div data-contact-fields>
     <div class="form-row">
-      <label class="field" data-name-field>
+      <label class="field">
         <span class="field-label"><span data-i18n="fb.nameLabel">الاسم</span> <span class="text-muted">(<span data-i18n="common.optional">اختياري</span>)</span></span>
         <input class="input" type="text" name="name" autocomplete="name" data-i18n-ph="fb.namePlaceholder" placeholder="الاسم (اختياري)">
       </label>
-      <label class="field" data-phone-field>
+      <label class="field">
         <span class="field-label"><span data-i18n="fb.phoneLabel">رقم التواصل</span> <span class="text-muted">(<span data-i18n="common.optional">اختياري</span>)</span></span>
         <input class="input" type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" data-i18n-ph="fb.phonePlaceholder" placeholder="رقم الهاتف (اختياري)">
       </label>
     </div>
-    <p class="hint" data-anon-note style="display:none" data-i18n="fb.anonNote">
-      إنت مجهول: مش بنسجّل اسم ولا بنعمل لك ملف مريض — ولو سيبت رقم، هنرد عليك على واتساب بس.
-    </p>
   </div>
 
   <div class="field">
@@ -402,6 +399,7 @@
       <span class="flex gap-16 wrap">
         <a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a>
         <a href="terms.html" data-i18n="footer.terms">شروط الاستخدام</a>
+        <a href="admin.html" aria-label="لوحة التحكم" title="لوحة التحكم" rel="nofollow" style="opacity:.55">⚙︎</a>
       </span>
     </div>
   </div>
