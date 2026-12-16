@@ -15,7 +15,7 @@
     "formspreeId": "xvkkbjgp",
     "feedbackEmail": "info@alrehablab.com",
     "feedbackPrefChannel": "direct",
-    "hours": "يومياً من 9:00 صباحاً حتى 11:00 مساءً",
+    "hours": "يومياً من 8:00 صباحاً حتى 11:00 مساءً",
     "whatsappChannel": "https://www.whatsapp.com/channel/0029VaGPkWY7dmeabVb6Ci3n",
     "socials": {
       "facebook": "https://www.facebook.com/1alrehablab/",
@@ -78,7 +78,7 @@
       "en": "AL Rehab Medical Lab"
     },
     "common.hours": {
-      "ar": "يومياً 9:00 ص — 11:00 م",
+      "ar": "يومياً 8:00 ص — 11:00 م",
       "en": "Daily 8:00 AM – 11:00 PM"
     },
     "common.hoursLabel": {
@@ -1214,11 +1214,11 @@
       "en": "Our people in Sandanhour"
     },
     "sandanhour.title": {
-      "ar": "أهل سندنهور ... صحتكم غالية علينا",
+      "ar": "أهل سندنهور... صحتكم غالية علينا",
       "en": "People of Sandanhour… your health is precious to us"
     },
     "sandanhour.desc": {
-      "ar": "إحنا مش مجرد فرع قريب منكم؛ إحنا جزء من البلد وأهلها. من أول سؤال عن شروط التحليل لحد استلام النتيجة، هدفنا إن كل مريض في سندنهور يحس إنه مطمن ومتابع خطوة بخطوة.",
+      "ar": "إحنا مش مجرد فرع قريب منكم؛ إحنا جزء من البلد وأهلها. من أول سؤال عن شروط التحليل لحد استلام النتيجة، هدفنا إن كل مريض في سندنهور يحس إنه معروف ومطمن ومتابع خطوة بخطوة.",
       "en": "We are not just a branch near you — we are part of this town and its people. From your first question about test requirements to receiving your results, our goal is that every patient in Sandanhour feels known, reassured and followed up step by step."
     },
     "sandanhour.c1.title": {
@@ -1242,7 +1242,7 @@
       "en": "Follow-up & peace of mind"
     },
     "sandanhour.c3.desc": {
-      "ar": "بنوضح شروط الصيام والتحضير قبل السحب، ونبلغك بموعد النتيجة بوضوح.",
+      "ar": "بنوضح شروط الصيام والتحضير قبل السحب، ونبلغك بموعد النتيجة بوضوح من غير لف ودوران.",
       "en": "We explain fasting and preparation instructions before collection, and tell you exactly when your results will be ready — clearly, with no runaround."
     },
     "sandanhour.c4.title": {
@@ -1345,7 +1345,7 @@
       "ruleAr": "صيام 9 – 12 ساعة ضروري",
       "ruleEn": "Fast 9–12 hours (required)",
       "icon": "🥑",
-      "price": ""
+      "price": "180"
     },
     {
       "id": 9,
@@ -1355,7 +1355,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "☀️",
-      "price": ""
+      "price": "350"
     },
     {
       "id": 10,
@@ -1365,7 +1365,7 @@
       "ruleAr": "صيام 2 – 4 ساعات مستحسن",
       "ruleEn": "Preferred fast 2–4 hours",
       "icon": "⚡",
-      "price": ""
+      "price": "280"
     },
     {
       "id": 11,
@@ -1375,7 +1375,7 @@
       "ruleAr": "يُفضل السحب صباحاً وبعد صيام 8 ساعات",
       "ruleEn": "Morning sample, prefer 8h fast",
       "icon": "🧲",
-      "price": ""
+      "price": "300"
     },
     {
       "id": 12,
@@ -1385,7 +1385,7 @@
       "ruleAr": "لا يتطلب صيام — يُفضل صباحاً قبل جرعة العلاج",
       "ruleEn": "No fasting — morning, before medication",
       "icon": "🦋",
-      "price": ""
+      "price": "280"
     },
     {
       "id": 13,
@@ -1395,7 +1395,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "🤰",
-      "price": ""
+      "price": "120"
     },
     {
       "id": 14,
@@ -1405,7 +1405,7 @@
       "ruleAr": "يُفضل السحب صباحاً بين 8 – 10 صباحاً",
       "ruleEn": "Morning sample 8–10 AM",
       "icon": "⚗️",
-      "price": ""
+      "price": "320"
     },
     {
       "id": 15,
@@ -1415,7 +1415,7 @@
       "ruleAr": "صيام 3 ساعات وتجنب الإجهاد قبل السحب",
       "ruleEn": "Fast 3h, avoid stress",
       "icon": "🧬",
-      "price": ""
+      "price": "250"
     },
     {
       "id": 16,
@@ -1425,7 +1425,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "💗",
-      "price": ""
+      "price": "240"
     },
     {
       "id": 17,
@@ -1435,7 +1435,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "🛡️",
-      "price": ""
+      "price": "160"
     },
     {
       "id": 18,
@@ -1445,7 +1445,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "👶",
-      "price": ""
+      "price": "330"
     },
     {
       "id": 19,
@@ -1455,7 +1455,7 @@
       "ruleAr": "صيام 6 ساعات مستحسن",
       "ruleEn": "Preferred 6h fast",
       "icon": "🦴",
-      "price": ""
+      "price": "290"
     },
     {
       "id": 20,
@@ -1465,7 +1465,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "🔬",
-      "price": ""
+      "price": "450"
     },
     {
       "id": 21,
@@ -1475,7 +1475,7 @@
       "ruleAr": "يُفضل عينة بول صباحي أول",
       "ruleEn": "Prefer first morning sample",
       "icon": "🧯",
-      "price": ""
+      "price": "70"
     },
     {
       "id": 22,
@@ -1485,7 +1485,7 @@
       "ruleAr": "امتناع 3 – 5 أيام قبل التحليل",
       "ruleEn": "Abstain 3–5 days before",
       "icon": "🧫",
-      "price": ""
+      "price": "150"
     },
     {
       "id": 23,
@@ -1495,7 +1495,7 @@
       "ruleAr": "صيام 8 ساعات + عدم التدخين",
       "ruleEn": "Fast 8h, no smoking",
       "icon": "🚭",
-      "price": ""
+      "price": "300"
     },
     {
       "id": 24,
@@ -1505,7 +1505,7 @@
       "ruleAr": "لا يتطلب صيام",
       "ruleEn": "No fasting",
       "icon": "🧬",
-      "price": ""
+      "price": "550"
     }
   ],
   "testCategories": [
@@ -1679,7 +1679,7 @@
       "catEn": "Awareness",
       "descAr": "بوستر يوضح علامات نقص فيتامين د والحديد وكيفية الوقاية والفحص المبكر.",
       "descEn": "Signs of vitamin D and iron deficiency and how to prevent them.",
-      "image": "assets/posters/vitamins.jpg"
+      "image": "static/site/assets/posters/vitamins.jpg"
     },
     {
       "id": 2,
@@ -1690,7 +1690,7 @@
       "catEn": "Lab guidance",
       "descAr": "ساعات الصيام المطلوبة لكل نوع تحليل، والمشروبات المسموحة أثناء الصيام.",
       "descEn": "The fasting window for each test type and which drinks are allowed.",
-      "image": "assets/posters/fasting.jpg"
+      "image": "static/site/assets/posters/fasting.jpg"
     },
     {
       "id": 3,
@@ -1701,7 +1701,7 @@
       "catEn": "Services",
       "descAr": "كيفية طلب زيارة تمريض على باب المنزل لكبار السن والحالات الخاصة.",
       "descEn": "How to request a home nursing visit for older adults and special cases.",
-      "image": "assets/posters/home-visit.jpg"
+      "image": "static/site/assets/posters/home-visit.jpg"
     },
     {
       "id": 4,
@@ -1712,7 +1712,7 @@
       "catEn": "Diabetes",
       "descAr": "بوستر يشرح ما هو الهيموجلوبين السكري وكيف يقرأه المريض مع طبيبه.",
       "descEn": "What HbA1c means and how to read it with your doctor.",
-      "image": "assets/posters/hba1c.jpg"
+      "image": "static/site/assets/posters/hba1c.jpg"
     },
     {
       "id": 5,
@@ -1723,7 +1723,7 @@
       "catEn": "Women",
       "descAr": "التحاليل الأساسية المطلوبة للتحقق من الحمل ومتابعته في الأشهر الأولى.",
       "descEn": "Essential tests for confirming and monitoring early pregnancy.",
-      "image": "assets/posters/pregnancy.jpg"
+      "image": "static/site/assets/posters/pregnancy.jpg"
     },
     {
       "id": 6,
@@ -1734,7 +1734,7 @@
       "catEn": "Lab guidance",
       "descAr": "خطوات التعقيم وسحب العينات بإبرة واحدة دون ألم أو تلوث.",
       "descEn": "Sterilisation steps and single-use needle technique for a safe draw.",
-      "image": "assets/posters/safety.jpg"
+      "image": "static/site/assets/posters/safety.jpg"
     }
   ],
   "contracts": [
@@ -1747,7 +1747,7 @@
       "detailEn": "Special discount for employees with an official authority ID.",
       "discount": "10%",
       "mark": "🏛️",
-      "logo": "assets/uploads/1793469926895-logo_01_alasher_men_ramadan.jpg"
+      "logo": "static/site/assets/uploads/1793469926895-logo_01_alasher_men_ramadan.jpg"
     },
     {
       "id": 2,
@@ -1768,7 +1768,7 @@
       "detailEn": "25% off for members plus athletic periodic panels.",
       "discount": "25%",
       "mark": "⚽",
-      "logo": "assets/uploads/image_ab720bc0.jpg"
+      "logo": "static/site/assets/uploads/image_ab720bc0.jpg"
     },
     {
       "id": 4,
@@ -1779,7 +1779,7 @@
       "detailEn": "Structured staff-screening agreements per authority requirements.",
       "discount": "25%",
       "mark": "🏢",
-      "logo": "assets/uploads/1793469929820-logo_03_almassriya.png"
+      "logo": "static/site/assets/uploads/1793469929820-logo_03_almassriya.png"
     },
     {
       "ar": "نقابة المهن التعليمية",
@@ -1788,7 +1788,7 @@
       "detailEn": "",
       "discount": "25%",
       "group": "government",
-      "logo": "assets/uploads/1793582180194-نقابة-المعلمين.png",
+      "logo": "static/site/assets/uploads/teachers-syndicate.png",
       "mark": "🏢",
       "id": 1793582357660
     }
@@ -1867,5 +1867,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-11T23:40:30.190Z"
+  "updatedAt": "2026-11-04 19:17"
 }
