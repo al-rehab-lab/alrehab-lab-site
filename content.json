@@ -1282,8 +1282,8 @@
       "ar": "تحليل السكر الصائم (FBS)",
       "en": "Fasting Blood Sugar (FBS)",
       "category": "fasting",
-      "ruleAr": "صيام 8 – 12 ساعة مع السماح بشرب الماء",
-      "ruleEn": "Fast 8–12 hours, water allowed",
+      "ruleAr": "صيام 8  ساعة مع السماح بشرب الماء",
+      "ruleEn": "Fast 8 hours, water allowed",
       "icon": "🧪",
       "price": "-"
     },
@@ -1302,8 +1302,8 @@
       "ar": "سكر عشوائي (RBS)",
       "en": "Random Blood Sugar",
       "category": "routine",
-      "ruleAr": "لا يتطلب صيام — يُفضل معه تسجيل وقت آخر وجبة",
-      "ruleEn": "No fasting — note last meal time",
+      "ruleAr": "لا يتطلب صيام ",
+      "ruleEn": "No fasting ",
       "icon": "🍬",
       "price": "-"
     },
@@ -1312,8 +1312,8 @@
       "ar": "السكر بعد ساعتين (2h PP)",
       "en": "2-Hour Post Prandial",
       "category": "chronic",
-      "ruleAr": "يُسحب بعد ساعتين بالضبط من بداية الأكل",
-      "ruleEn": "Sample taken exactly 2h after meal",
+      "ruleAr": "يُسحب بعد ساعتين من الوجبه ",
+      "ruleEn": "It is withdrawn two hours after the meal.",
       "icon": "⏱️",
       "price": "-"
     },
@@ -1867,7 +1867,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-16T15:12:55.378Z",
+  "updatedAt": "2026-12-16T15:32:37.625Z",
   "packages": [
     {
       "id": "pkg-checkup",
